@@ -8,6 +8,14 @@ Canlı adres: https://form.ek-2.com.tr (2026-10-30; eski adres ek-2.selimkilic.c
 - `admin`: doktor ve işyeri hesaplarını yönetir; tüm kayıtları, tam TC'yi ve fotoğrafları görür; kaydı düzeltir (not zorunlu) veya iptal eder (neden zorunlu); erişim kaydını izler.
 - `doctor`: mobil sihirbazla yeni EK-2 kaydı açar (işyeri → TC → ad → soyad → ön foto → arka foto → kontrol) ve yalnız kendi kayıtlarını görür.
 
+## Özellikler (rotalardan, 2026-11-11)
+
+**Yönetici (`/admin`):** gösterge paneli · doktor ve işyeri yönetimi · **görevlendirme** (tekrarlayan, çoklu doktor, çakışma kontrolü; seriyi toplu silme) · kayıt listesi (Tarih, Doktor, İşyeri, Hasta, Muayene başlıklarında sıralama) · kayıt detayı, düzeltme, iptal / yeniden etkinleştirme, silme · fotoğraf döndürme ve yeniden çekim isteme · kaydın **doktorunu değiştirme** (yalnız aktif doktorlar, değişiklik notu erişim kaydına yazılır) · "Erişim Kaydı" (audit).
+
+**Doktor (`/app`):** kendi görevleri · kendi EK-2 kayıtları · yeni kayıt sihirbazı (işyeri büyük dokunmatik düğmelerle seçilir, her adımda ilk metin kutusuna imleç gider; yalnızca o gün görevli olunan işyerleri listelenir, doktor bazında serbest istisna tanımlanabilir) · fotoğraf kalite kontrolü · fotoğraf döndürme · ek sayfa ekleme.
+
+Modeller: `User`, `Workplace`, `Assignment`, `Ek2Record`, `AuditLog`.
+
 ## Akış
 1. Doktor kaydı yükler → `ocr_status = bekliyor`.
 2. `php artisan ek2:ocr-aktar` her kayıt için OCR giriş klasörüne yazar:
@@ -33,3 +41,5 @@ Kod imajın içindedir; `storage` adlı Docker volume'ünde fotoğraflar, oturum
 - TC, T.C. Kimlik No algoritmasıyla hem sunucuda hem sihirbazda doğrulanır.
 - Giriş denemesi dakikada 5 ile sınırlı; oturum çerezi şifreli ve yalnız HTTPS.
 - `audit_logs`: giriş/çıkış, başarısız giriş, kayıt oluşturma/görüntüleme, fotoğraf açma, düzeltme, iptal, OCR aktarımı, doktor/işyeri değişiklikleri (admin panelinde "Erişim Kaydı").
+
+_README 2026-11-11'de güncellendi: 2026-10-30 sonrasında eklenen görevlendirme, doktor değiştirme ve sihirbaz değişiklikleri işlendi (`README.md.yedek-20261111`)._
